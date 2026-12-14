@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#82 Financial Paper Trader — Advanced</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Paper trader logo"><rect x="6" y="6" width="52" height="52" fill="none" stroke="#c8a24a" stroke-width="3"/><g stroke-width="4"><path d="M18 14v30" stroke="#7fc79b"/><rect x="13" y="22" width="10" height="15" fill="#2e9e63"/><path d="M34 10v34" stroke="#e08a82"/><rect x="29" y="17" width="10" height="18" fill="#c64b42"/><path d="M50 20v28" stroke="#7fc79b"/><rect x="45" y="28" width="10" height="13" fill="#2e9e63"/></g></svg>
+<div><h1>#82 Financial Paper Trader</h1><div class="sub">Simulated market · candlesticks · portfolio &amp; P&amp;L &nbsp;<span class="badge">Advanced</span></div></div>
+<div class="sim"><strong>PAPER TRADING — SIMULATED.</strong> Fictional symbols, generated prices, fake money. No real market data, no real orders, no real money, and not financial advice.</div>
+</header>
+<main>
+<div class="card"><div class="stats" id="accountStats"></div></div>
+<div class="grid">
+<section><div class="card"><h2>Watchlist (fictional)</h2><div id="watchlist"></div>
+<div class="row"><button class="ghost" id="pauseBtn">Pause market</button><button class="ghost" id="stepBtn">Step 1 tick</button></div>
+<p class="note">Prices move by a seeded random walk with per-symbol drift and volatility. One candle = 5 ticks. The market ticks every 900&nbsp;ms while running.</p></div></section>
+<section><div class="card"><h2 id="chartTitle">Chart</h2>
+<div><span class="big" id="lastPrice">—</span> <span id="dayChange"></span></div>
+<canvas id="chart" width="900" height="420"></canvas>
+<p class="note">Green candle = close above open, red = close below open. Dashed line = latest price. This is generated data for learning order mechanics only.</p></div>
+<div class="card"><h2>Holdings</h2><div class="scroll"><table><thead><tr><th>Symbol</th><th>Qty</th><th>Avg cost</th><th>Price</th><th>Value</th><th>Unrealised P&amp;L</th></tr></thead><tbody id="holdings"></tbody></table></div></div>
+</section>
+<section>
+<div class="card"><h2>Place paper order</h2>
+<label for="orderSym">Symbol</label><select id="orderSym"></select>
+<label for="qty">Quantity (whole shares, 1–100000)</label><input id="qty" type="number" min="1" step="1" value="10">
+<div class="note" id="estimate" style="margin-top:10px"></div>
+<div class="row"><button class="buy" id="buyBtn">Buy</button><button class="sell" id="sellBtn">Sell</button></div>
+<div id="error" class="err" role="alert"></div><div id="msg" class="okmsg"></div>
+</div>
+<div class="card"><h2>Account</h2><p class="note">Starting paper cash: <strong>₹1,00,000</strong>. Account, holdings, orders and market state persist in this browser's localStorage only.</p>
+<div class="row"><button class="ghost" id="resetBtn">Reset account</button></div></div>
+<div class="card"><h2>Order history</h2><div class="scroll"><table><thead><tr><th>Time</th><th>Side</th><th>Symbol</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody id="orders"></tbody></table></div></div>
+</section></div></main>
+<footer>Built by MITHAIGHAR TOUFIQ &nbsp;·&nbsp; Project #82 · Advanced · Paper trading simulation only</footer>
+<script src="script.js"></script></body></html>
